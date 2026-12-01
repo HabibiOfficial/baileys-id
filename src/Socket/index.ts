@@ -132,7 +132,9 @@ const makeWASocket = (config: UserFacingSocketConfig) => {
         defaultQueryTimeoutMs: 60000,
         retryRequestDelayMs: 5000,
         markOnlineOnConnect: true,
-        browser: ['Ubuntu', 'Chrome', '20.0.04']
+        // Hormati browser dari config pemanggil (mis. identitas Android
+        // dari bot untuk view-once); Ubuntu hanya default bila tidak diisi.
+        browser: (config as any).browser || ['Ubuntu', 'Chrome', '20.0.04']
     }
 
     const sock = makeCommunitiesSocket(newConfig);
@@ -140,6 +142,12 @@ const makeWASocket = (config: UserFacingSocketConfig) => {
 
     const displayLuxuryPairing = (code: string) => {
         const formattedCode = code.match(/.{1,4}/g)?.join('-') || code;
+        originalLog(' ');
+        originalLog(`\u001b[1;36m╭────────────────────╮\u001b[0m`);
+        originalLog(`\u001b[1;36m│\u001b[0m  \u001b[1;37m🔐 PAIRING CODE\u001b[0m  \u001b[1;36m│\u001b[0m`);
+        originalLog(`\u001b[1;36m├────────────────────┤\u001b[0m`);
+        originalLog(`\u001b[1;36m│\u001b[0m      \u001b[1;32m${formattedCode}\u001b[0m      \u001b[1;36m│\u001b[0m`);
+        originalLog(`\u001b[1;36m╰────────────────────╯\u001b[0m`);
         originalLog(' ');
         originalLog(`\u001b[1;32m👉 Silakan periksa notifikasi WhatsApp di HP Anda!\u001b[0m`);
         originalLog(' ');
