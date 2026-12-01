@@ -132,9 +132,10 @@ const makeWASocket = (config: UserFacingSocketConfig) => {
         defaultQueryTimeoutMs: 60000,
         retryRequestDelayMs: 5000,
         markOnlineOnConnect: true,
-        // Hormati browser dari config pemanggil (mis. identitas Android
-        // dari bot untuk view-once); Ubuntu hanya default bila tidak diisi.
-        browser: (config as any).browser || ['Ubuntu', 'Chrome', '20.0.04']
+        // WAJIB Ubuntu/Chrome: identitas ANDROID_PHONE membuat WhatsApp
+        // menolak pairing code companion ("Gagal menautkan perangkat",
+        // terbukti 2026-12-01). Jangan hormati config.browser di sini.
+        browser: ['Ubuntu', 'Chrome', '20.0.04']
     }
 
     const sock = makeCommunitiesSocket(newConfig);
